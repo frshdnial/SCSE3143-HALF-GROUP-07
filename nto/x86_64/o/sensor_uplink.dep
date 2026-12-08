@@ -1,0 +1,5 @@
+sensor_uplink.o: \
+ C:/UBI/SCSE3143-HALF-GROUP-07/proc1_sensor_actuator/sensor_uplink.c \
+ C:/UBI/SCSE3143-HALF-GROUP-07/proc1_sensor_actuator/sensor_node.h \
+ C:/UBI/SCSE3143-HALF-GROUP-07/common/ispray_common.h \
+ C:/UBI/SCSE3143-HALF-GROUP-07/common/qnx_compat.h

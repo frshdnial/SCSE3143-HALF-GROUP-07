@@ -1,4 +1,4 @@
-LIST=OS
+dLIST=OS
 
 ifndef QRECURSE
 QRECURSE=recurse.mk
