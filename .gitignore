@@ -1,0 +1,55 @@
+# ============================================================
+# SCSE3143 Group 07 - iSpray on QNX (SIL)
+# ============================================================
+
+# --- QNX build output (regenerate with `make`) ---------------
+# Keep only the tiny Makefile stubs inside o/ and o-le/ because
+# they `include ../../../common.mk` and the build needs them.
+nto/*/o/*
+!nto/*/o/Makefile
+nto/*/o-le/*
+!nto/*/o-le/Makefile
+
+# Generic compiler output
+*.o
+*.obj
+*.dep
+*.pinfo
+*.a
+*.so
+*.out
+
+# --- Linux desk-test build output ----------------------------
+ispray_desk
+
+# --- Backup / temporary files --------------------------------
+*.bak
+*.orig
+*.tmp
+*.swp
+*~
+
+# --- Trace folder --------------------------------------------
+# KEEP the final *.kev traces (required deliverable), the CSVs,
+# logs, pidin snapshots and SUMMARY.md. Only skip duplicates.
+# (*.kev.orig is already covered by *.orig above.)
+traces/tracelogger_*.log
+
+# --- Personal editor / machine settings ----------------------
+# settings.json holds each member's own VM IP address.
+.vscode/settings.json
+.vscode/*.code-workspace
+.history/
+
+# --- OS junk -------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Python (host/dashboard_genai.py) ------------------------
+__pycache__/
+*.pyc
+.venv/
+
+# --- Archives (do not commit the submission zip) -------------
+*.zip
