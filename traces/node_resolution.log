@@ -1,0 +1,40 @@
+[node] mode=resolution  use_lock=1 priority_inheritance=1  test-hook window=2000 us  run=32 s  broker-link
+[watchdog] t=+ 4905.0 ms hydraulic thread STALE for 296 ms (limit 250 ms)
+[watchdog] t=+ 4905.0 ms FAIL-SAFE ENGAGED: motor off, sprayers off, relief valve open
+[watchdog] t=+ 5003.7 ms sensor_node thread STALE for 395 ms (limit 300 ms)
+[actuator] t=+ 7567.1 ms ANOMALY (blocked by E-STOP/FAILSAFE)             exec=     0 us  resp= 1764251 us  ** DEADLINE MISS **
+[watchdog] t=+ 7617.8 ms sensor_node thread alive again
+[watchdog] t=+ 7617.8 ms hydraulic thread alive again
+[watchdog] t=+ 8006.2 ms FAIL-SAFE released after 3101 ms
+[watchdog] t=+19902.9 ms hydraulic thread STALE for 289 ms (limit 250 ms)
+[watchdog] t=+19902.9 ms FAIL-SAFE ENGAGED: motor off, sprayers off, relief valve open
+[watchdog] t=+20032.3 ms sensor_node thread STALE for 418 ms (limit 300 ms)
+[watchdog] t=+22119.2 ms sensor_node thread alive again
+[watchdog] t=+22119.2 ms hydraulic thread alive again
+[watchdog] t=+22529.6 ms FAIL-SAFE released after 2627 ms
+
+================ iSpray node summary (mode=resolution) ================
+---- sensor_node statistics ----
+config      : lock=1 prio_inherit=1 race_window=2000 us period=100 ms prio=50
+samples     : 357  anomalies sent: 1
+faults seen : dropout=0 spike=0 stuck=0 range=0
+exec time   : min=1.7 mean=4223.6 max=44749.1 us  (Ci assumed 300 us)
+wake lateness max: 2964188.7 us   deadline misses (D=100 ms): 53
+mutex wait max (sensor thread): 44723.4 us
+reads=1789 torn_reads=0 (0.0%)
+---- hydraulic_sim statistics ----
+samples=714 faults_sent=0 exec max=7.9 us wake lateness max=2963965.6 us deadline misses (D=50 ms)=108
+---- actuator_ctrl statistics ----
+config      : priority_inheritance=1 prio=60 (dispatch 61)  deadline D=50 ms (end-to-end)
+events      : 1 (anomalies=1 faults=0 cmds=0 rejected=0) e-stops=0 recoveries=0 dropped=0
+WCET (exec) : mean=0.5 max=0.5 us   dispatch->wake latency max=10.0 us
+response    : anomaly max=1764250.7 us  fault max=0.0 us  mean=1764250.7 us   DEADLINE MISSES=1
+context read: max wait on sensor mutex=0.2 us  torn context reads=0  heartbeat=586
+---- watchdog ----
+trips: sensor=2 actuator=0 hydraulic=2   time in FAIL-SAFE: 5728 ms
+---- local_aggregator (prio 10) ----
+reads=1458 torn=0 (0.00%)  slowest read=3002669.7 us  rolling PM2.5 mean=9.6
+---- node_link ----
+status msgs sent=168 failed/rejected=2   commands received=0  control received=0  resubscribes=0
+sensor uplink: sent=321 rejected by broker=321
+RESULT mode=resolution agg_reads=1458 agg_torn=0 agg_torn_pct=0.00 sensor_exec_max_us=44749 sensor_late_max_us=2964189 sensor_lockwait_max_us=44723 sensor_misses=53 act_anomaly_resp_max_us=1764251 act_fault_resp_max_us=0 act_wcet_us=0 act_wake_max_us=10 act_misses=1 anomalies=1 faults=0 wdog_trips=4 failsafe_ms=5728

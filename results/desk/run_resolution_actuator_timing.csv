@@ -1,0 +1,9 @@
+idx,kind,exec_us,resp_us
+0,anomaly,0.8,786.4
+1,cmd,0.4,15.7
+2,fault,0.2,28.0
+3,fault,0.2,14.2
+4,fault,0.3,21.7
+5,anomaly,0.5,170.1
+6,anomaly,0.6,371.0
+7,cmd,0.7,26.1

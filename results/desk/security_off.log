@@ -1,0 +1,54 @@
+[broker] up as 'ispray_broker' (chid 1)  security=DISABLED (baseline)  tester control=allowed
+[node] mode=resolution  use_lock=1 priority_inheritance=1  test-hook window=2000 us  run=4 s  broker-link
+[harness] ---- corrupted / forged packet test ----
+  valid telemetry (control)                    expected OK            got OK            PASS
+  payload bit-flip (bad CRC)                   expected BAD_CRC       got OK            ** INVALID MESSAGE ACCEPTED **
+  forged token (valid CRC)                     expected BAD_TOKEN     got OK            ** INVALID MESSAGE ACCEPTED **
+  replayed packet                              expected REPLAY        got OK            ** INVALID MESSAGE ACCEPTED **
+  PM2.5 = 9999 (valid signature, implausible)  expected OUT_OF_RANGE  got OK            ** INVALID MESSAGE ACCEPTED **
+  PM2.5 = NaN                                  expected OUT_OF_RANGE  got OK            ** INVALID MESSAGE ACCEPTED **
+[broker] REJECT BAD_LENGTH    scoid=9 role=1  (wrong message length)
+  truncated packet                             expected BAD_LENGTH    got BAD_LENGTH    PASS
+[broker] REJECT BAD_TYPE      scoid=9 role=1  (unknown message type)
+  unknown message type                         expected BAD_TYPE      got BAD_TYPE      PASS
+[actuator] t=+  300.5 ms CMD spray on (planner)
+  role escalation (dashboard claims planner)   expected ROLE_MISMATCH got OK            ** INVALID MESSAGE ACCEPTED **
+[actuator] t=+  300.6 ms CMD spray on (planner)
+  dashboard role commands the sprayers (RBAC)  expected RBAC_DENIED   got OK            ** INVALID MESSAGE ACCEPTED **
+[harness] 3/10 behaved as expected; INVALID MESSAGES ACCEPTED BY BROKER: 7
+RESULT harness_corrupt cases=10 expected=3 invalid_accepted=7
+[broker] client scoid=9 disconnected: state and subscriptions released
+[broker] client scoid=10 disconnected: state and subscriptions released
+
+================ ipc_security_broker summary (security DISABLED) ================
+messages=73 accepted=71 rejected=2  events delivered=2 (failed 0)  client disconnects=2
+rejected by reason: crc=0 token=0 replay=0 role=0 rbac=0 range=0 policy=0 length=1 type=1 arg=0
+per-role accepted: sensor=43 actuator=25 dashboard=2 planner=1 tester=0
+processing time per message: mean=1.5 us max=15.3 us
+RESULT broker security=0 accepted=71 rejected=2 crc=0 token=0 replay=0 rbac=0 range=0 proc_max_us=15
+
+================ iSpray node summary (mode=resolution) ================
+---- sensor_node statistics ----
+config      : lock=1 prio_inherit=1 race_window=2000 us period=100 ms prio=50
+samples     : 48  anomalies sent: 0
+faults seen : dropout=0 spike=0 stuck=0 range=0
+exec time   : min=5.5 mean=545.0 max=1813.2 us  (Ci assumed 300 us)
+wake lateness max: 516.1 us   deadline misses (D=100 ms): 0
+mutex wait max (sensor thread): 1807.3 us
+reads=1883 torn_reads=0 (0.0%)
+---- hydraulic_sim statistics ----
+samples=96 faults_sent=0 exec max=301.2 us wake lateness max=513.9 us deadline misses (D=50 ms)=0
+---- actuator_ctrl statistics ----
+config      : priority_inheritance=1 prio=60 (dispatch 61)  deadline D=50 ms (end-to-end)
+events      : 2 (anomalies=0 faults=0 cmds=2 rejected=0) e-stops=0 recoveries=0 dropped=0
+WCET (exec) : mean=0.2 max=0.3 us   dispatch->wake latency max=5.0 us
+response    : anomaly max=0.0 us  fault max=0.0 us  mean=0.0 us   DEADLINE MISSES=0
+context read: max wait on sensor mutex=0.0 us  torn context reads=0  heartbeat=99
+---- watchdog ----
+trips: sensor=0 actuator=0 hydraulic=0   time in FAIL-SAFE: 0 ms
+---- local_aggregator (prio 10) ----
+reads=1802 torn=0 (0.00%)  slowest read=2798.2 us  rolling PM2.5 mean=17.6
+---- node_link ----
+status msgs sent=19 failed/rejected=1   commands received=2  control received=0  resubscribes=0
+sensor uplink: sent=36 rejected by broker=0
+RESULT mode=resolution agg_reads=1802 agg_torn=0 agg_torn_pct=0.00 sensor_exec_max_us=1813 sensor_late_max_us=516 sensor_lockwait_max_us=1807 sensor_misses=0 act_anomaly_resp_max_us=0 act_fault_resp_max_us=0 act_wcet_us=0 act_wake_max_us=5 act_misses=0 anomalies=0 faults=0 wdog_trips=0 failsafe_ms=0

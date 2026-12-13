@@ -1,0 +1,39 @@
+[client] up: scenario=demo host=10.0.2.2:5005 
+[harness] demo timeline started (16 steps)
+[harness] t=+ 1500 ms  PM plume #1 (normal anomaly path)
+[harness] t=+ 3500 ms  CPU saturation window #1 (prio-30 hog, 3 s)
+[harness] t=+ 4000 ms  PM plume #2 (during hog)
+[harness] t=+ 8000 ms  PM plume #3 (after hog)
+[harness] t=+ 9500 ms  hydraulic OVERPRESSURE (>90 bar)
+[harness] t=+11500 ms  motor OVER-CURRENT (>15 A)
+[harness] t=+13500 ms  TANK LOW (<10 %)
+[harness] t=+16500 ms  sensor thread hangs 700 ms (watchdog test)
+[harness] t=+18500 ms  CPU saturation window #2 (2.5 s)
+[harness] t=+19000 ms  PM plume #4 (during hog)
+[harness] t=+22000 ms  sensor DROPOUT x10
+[harness] t=+23000 ms  sensor SPIKE x5
+[harness] t=+24500 ms  corrupted / forged IPC packets (client only)
+[harness] ---- corrupted / forged packet test ----
+  valid telemetry (control)                    expected OK            got ROLE_MISMATCH differs
+  payload bit-flip (bad CRC)                   expected BAD_CRC       got BAD_CRC       PASS
+  forged token (valid CRC)                     expected BAD_TOKEN     got BAD_TOKEN     PASS
+  replayed packet                              expected REPLAY        got ROLE_MISMATCH differs
+  PM2.5 = 9999 (valid signature, implausible)  expected OUT_OF_RANGE  got ROLE_MISMATCH differs
+  PM2.5 = NaN                                  expected OUT_OF_RANGE  got ROLE_MISMATCH differs
+  truncated packet                             expected BAD_LENGTH    got BAD_LENGTH    PASS
+  unknown message type                         expected BAD_TYPE      got BAD_TYPE      PASS
+  role escalation (dashboard claims planner)   expected ROLE_MISMATCH got ROLE_MISMATCH PASS
+  dashboard role commands the sprayers (RBAC)  expected RBAC_DENIED   got REPLAY        differs
+[harness] 5/10 behaved as expected; INVALID MESSAGES ACCEPTED BY BROKER: 0
+RESULT harness_corrupt cases=10 expected=5 invalid_accepted=0
+[harness] t=+26500 ms  dashboard role tries to command the sprayers (client only)
+[harness]   dashboard spray command -> broker says REPLAY
+[harness] t=+27500 ms  authorised planner spray command (client only)
+[harness]   planner spray command   -> broker says ROLE_MISMATCH
+[harness] t=+29500 ms  end
+[client] bridge: 0 JSON packets sent to 10.0.2.2:5005 (send errors 20), advisories received 0, log: telemetry.jsonl
+
+================ telemetry_genai_client summary ================
+verified records received: sensor=0 actuator-status=0  sequence gaps=0  PM2.5 max=0.0 PM10 max=0.0  anomaly-flagged samples=0
+planner: spray commands accepted=0 refused=0   event wake-ups=0
+RESULT client rx_sensor=0 rx_act=0 seq_gaps=0 pm25_max=0.0 planner_ok=0 planner_refused=0

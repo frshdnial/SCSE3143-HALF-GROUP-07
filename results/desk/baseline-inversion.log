@@ -1,0 +1,131 @@
+[broker] up as 'ispray_broker' (chid 1)  security=ENFORCED  tester control=allowed
+[node] mode=baseline-inversion  use_lock=1 priority_inheritance=0  test-hook window=2000 us  run=32 s  broker-link
+[client] up: scenario=demo host=127.0.0.1:5005 
+[harness] demo timeline started (16 steps)
+[harness] t=+ 1500 ms  PM plume #1 (normal anomaly path)
+[node_link] CTRL sensor fault 5 x25
+[actuator] t=+ 2300.4 ms ANOMALY -> SPRAY ON                              exec=     1 us  resp=     285 us
+[actuator] t=+ 3303.8 ms CMD spray on (planner)
+[client] planner: spray command sent (local rule: PM2.5 EMA > 40)
+[harness] t=+ 3500 ms  CPU saturation window #1 (prio-30 hog, 3 s)
+[watchdog] t=+ 4300.0 ms sensor_node thread STALE for 400 ms (limit 300 ms)
+[watchdog] t=+ 4300.0 ms FAIL-SAFE ENGAGED: motor off, sprayers off, relief valve open
+[broker] t=5s accepted=182 rejected=0 events=59 proc_max=45 us
+[harness] t=+ 4000 ms  PM plume #2 (during hog)
+[node_link] CTRL sensor fault 5 x25
+[watchdog] t=+ 6900.1 ms sensor_node thread alive again
+[watchdog] t=+ 7300.0 ms FAIL-SAFE released after 3000 ms
+[harness] t=+ 8000 ms  PM plume #3 (after hog)
+[node_link] CTRL sensor fault 5 x25
+[broker] t=10s accepted=367 rejected=0 events=115 proc_max=45 us
+[harness] t=+ 9500 ms  hydraulic OVERPRESSURE (>90 bar)
+[node_link] CTRL hydraulic fault 1 x12
+[actuator] t=+10100.6 ms FAULT overpressure -> E-STOP + relief valve open exec=     1 us  resp=      52 us
+[actuator] t=+11151.3 ms E-STOP cleared: hydraulics inside limits for 1000 ms
+[harness] t=+11500 ms  motor OVER-CURRENT (>15 A)
+[node_link] CTRL hydraulic fault 3 x10
+[actuator] t=+11900.4 ms FAULT over-current -> E-STOP                     exec=     0 us  resp=      17 us
+[actuator] t=+13351.7 ms E-STOP cleared: hydraulics inside limits for 1000 ms
+[harness] t=+13500 ms  TANK LOW (<10 %)
+[node_link] CTRL hydraulic fault 2 x12
+[actuator] t=+14450.4 ms FAULT tank low -> E-STOP (dry-run protection)    exec=     0 us  resp=      22 us
+[broker] t=15s accepted=611 rejected=0 events=193 proc_max=45 us
+[harness] t=+16500 ms  sensor thread hangs 700 ms (watchdog test)
+[node_link] CTRL sensor stall 700 ms
+[actuator] t=+17055.6 ms E-STOP cleared: hydraulics inside limits for 1000 ms
+[watchdog] t=+17300.0 ms sensor_node thread STALE for 400 ms (limit 300 ms)
+[watchdog] t=+17300.0 ms FAIL-SAFE ENGAGED: motor off, sprayers off, relief valve open
+[watchdog] t=+17700.0 ms sensor_node thread alive again
+[watchdog] t=+18100.0 ms FAIL-SAFE released after 800 ms
+[harness] t=+18500 ms  CPU saturation window #2 (2.5 s)
+[watchdog] t=+19300.1 ms sensor_node thread STALE for 400 ms (limit 300 ms)
+[watchdog] t=+19300.1 ms FAIL-SAFE ENGAGED: motor off, sprayers off, relief valve open
+[broker] t=20s accepted=810 rejected=0 events=260 proc_max=45 us
+[harness] t=+19000 ms  PM plume #4 (during hog)
+[node_link] CTRL sensor fault 5 x25
+[actuator] t=+21303.4 ms ANOMALY (blocked by E-STOP/FAILSAFE)             exec=     0 us  resp= 1903297 us  ** DEADLINE MISS **
+[watchdog] t=+21400.0 ms sensor_node thread alive again
+[watchdog] t=+21800.0 ms FAIL-SAFE released after 2500 ms
+[harness] t=+22000 ms  sensor DROPOUT x10
+[node_link] CTRL sensor fault 1 x10
+[harness] t=+23000 ms  sensor SPIKE x5
+[node_link] CTRL sensor fault 3 x5
+[actuator] t=+24102.1 ms ANOMALY -> SPRAY ON                              exec=     0 us  resp=    1955 us
+[broker] t=25s accepted=1015 rejected=0 events=322 proc_max=45 us
+[harness] t=+24500 ms  corrupted / forged IPC packets (client only)
+[harness] ---- corrupted / forged packet test ----
+  valid telemetry (control)                    expected OK            got OK            PASS
+[broker] REJECT BAD_CRC       scoid=16 role=1  (authentication/integrity check failed)
+  payload bit-flip (bad CRC)                   expected BAD_CRC       got BAD_CRC       PASS
+[broker] REJECT BAD_TOKEN     scoid=16 role=1  (authentication/integrity check failed)
+  forged token (valid CRC)                     expected BAD_TOKEN     got BAD_TOKEN     PASS
+[broker] REJECT REPLAY        scoid=16 role=1  (authentication/integrity check failed)
+  replayed packet                              expected REPLAY        got REPLAY        PASS
+[broker] REJECT OUT_OF_RANGE  scoid=16 role=1  (implausible sensor values)
+  PM2.5 = 9999 (valid signature, implausible)  expected OUT_OF_RANGE  got OUT_OF_RANGE  PASS
+[broker] REJECT OUT_OF_RANGE  scoid=16 role=1  (implausible sensor values)
+  PM2.5 = NaN                                  expected OUT_OF_RANGE  got OUT_OF_RANGE  PASS
+[broker] REJECT BAD_LENGTH    scoid=16 role=1  (wrong message length)
+  truncated packet                             expected BAD_LENGTH    got BAD_LENGTH    PASS
+[broker] REJECT BAD_TYPE      scoid=16 role=1  (unknown message type)
+  unknown message type                         expected BAD_TYPE      got BAD_TYPE      PASS
+[broker] REJECT ROLE_MISMATCH scoid=17 role=3  (authentication/integrity check failed)
+  role escalation (dashboard claims planner)   expected ROLE_MISMATCH got ROLE_MISMATCH PASS
+[broker] REJECT RBAC_DENIED   scoid=17 role=3  (role not allowed to do this)
+  dashboard role commands the sprayers (RBAC)  expected RBAC_DENIED   got RBAC_DENIED   PASS
+[harness] 10/10 behaved as expected; INVALID MESSAGES ACCEPTED BY BROKER: 0
+RESULT harness_corrupt cases=10 expected=10 invalid_accepted=0
+[broker] client scoid=16 disconnected: state and subscriptions released
+[broker] client scoid=17 disconnected: state and subscriptions released
+[harness] t=+26500 ms  dashboard role tries to command the sprayers (client only)
+[broker] REJECT RBAC_DENIED   scoid=12 role=3  (role not allowed to do this)
+[harness]   dashboard spray command -> broker says RBAC_DENIED
+[harness] t=+27500 ms  authorised planner spray command (client only)
+[actuator] t=+27802.6 ms CMD spray on (planner)
+[harness]   planner spray command   -> broker says OK
+[broker] t=30s accepted=1260 rejected=10 events=400 proc_max=45 us
+[harness] t=+29500 ms  end
+[broker] client scoid=11 disconnected: state and subscriptions released
+[broker] client scoid=12 disconnected: state and subscriptions released
+[broker] client scoid=13 disconnected: state and subscriptions released
+[broker] client scoid=10 disconnected: state and subscriptions released
+[client] bridge: 24 JSON packets sent to 127.0.0.1:5005 (send errors 0), advisories received 3, log: telemetry.jsonl
+[broker] client scoid=14 disconnected: state and subscriptions released
+
+================ telemetry_genai_client summary ================
+verified records received: sensor=242 actuator-status=147  sequence gaps=190  PM2.5 max=310.3 PM10 max=136.4  anomaly-flagged samples=76
+planner: spray commands accepted=1 refused=0   event wake-ups=389
+RESULT client rx_sensor=242 rx_act=147 seq_gaps=190 pm25_max=310.3 planner_ok=1 planner_refused=0
+
+================ ipc_security_broker summary (security ENFORCED) ================
+messages=1303 accepted=1293 rejected=10  events delivered=401 (failed 0)  client disconnects=7
+rejected by reason: crc=1 token=1 replay=1 role=1 rbac=2 range=2 policy=0 length=1 type=1 arg=0
+per-role accepted: sensor=265 actuator=185 dashboard=833 planner=2 tester=10
+processing time per message: mean=3.5 us max=44.9 us
+RESULT broker security=1 accepted=1293 rejected=10 crc=1 token=1 replay=1 rbac=3 range=2 proc_max_us=45
+
+================ iSpray node summary (mode=baseline-inversion) ================
+---- sensor_node statistics ----
+config      : lock=1 prio_inherit=0 race_window=2000 us period=100 ms prio=50
+samples     : 328  anomalies sent: 3
+faults seen : dropout=10 spike=6 stuck=0 range=0
+exec time   : min=0.5 mean=16758.3 max=2901444.6 us  (Ci assumed 300 us)
+wake lateness max: 2801672.4 us   deadline misses (D=100 ms): 60
+mutex wait max (sensor thread): 2901437.8 us
+reads=11966 torn_reads=0 (0.0%)
+---- hydraulic_sim statistics ----
+samples=657 faults_sent=3 exec max=75.5 us wake lateness max=25363.6 us deadline misses (D=50 ms)=0
+---- actuator_ctrl statistics ----
+config      : priority_inheritance=0 prio=60 (dispatch 61)  deadline D=50 ms (end-to-end)
+events      : 8 (anomalies=3 faults=3 cmds=2 rejected=0) e-stops=3 recoveries=3 dropped=0
+WCET (exec) : mean=0.4 max=1.0 us   dispatch->wake latency max=35.1 us
+response    : anomaly max=1903297.4 us  fault max=52.0 us  mean=317604.7 us   DEADLINE MISSES=1
+context read: max wait on sensor mutex=0.4 us  torn context reads=0  heartbeat=659
+---- watchdog ----
+trips: sensor=3 actuator=0 hydraulic=0   time in FAIL-SAFE: 6300 ms
+---- local_aggregator (prio 10) ----
+reads=11657 torn=0 (0.00%)  slowest read=3001133.3 us  rolling PM2.5 mean=7.5
+---- node_link ----
+status msgs sent=159 failed/rejected=1   commands received=2  control received=10  resubscribes=0
+sensor uplink: sent=261 rejected by broker=0
+RESULT mode=baseline-inversion agg_reads=11657 agg_torn=0 agg_torn_pct=0.00 sensor_exec_max_us=2901445 sensor_late_max_us=2801672 sensor_lockwait_max_us=2901438 sensor_misses=60 act_anomaly_resp_max_us=1903297 act_fault_resp_max_us=52 act_wcet_us=1 act_wake_max_us=35 act_misses=1 anomalies=3 faults=3 wdog_trips=3 failsafe_ms=6300

@@ -1,0 +1,35 @@
+=== pidin (baseline-inversion, t5s_inside_hog_window) Fri Dec 11 11:08:35 UTC 2026 ===
+     pid tid name                         prio STATE          Blocked                     
+ 1126426   1 /qnx/bin/ipc_security_broker  40f RECEIVE        1                           
+     pid tid name                         prio STATE          Blocked                     
+ 1142811   1 /results/qnx/bin/sensor_node  90f NANOSLEEP                                  
+ 1142811   2 /results/qnx/bin/sensor_node  61f RECEIVE        1                           
+ 1142811   3 /results/qnx/bin/sensor_node  60f CONDVAR        (0x2ed7a10a50)              
+ 1142811   4 /results/qnx/bin/sensor_node  10f READY                                      
+ 1142811   5 /results/qnx/bin/sensor_node  10f READY                                      
+ 1142811   6 /results/qnx/bin/sensor_node  62f NANOSLEEP                                  
+ 1142811   7 /results/qnx/bin/sensor_node  10f READY                                      
+ 1142811   8 /results/qnx/bin/sensor_node  40f NANOSLEEP                                  
+ 1142811   9 /results/qnx/bin/sensor_node  10f READY                                      
+ 1142811  10 /results/qnx/bin/sensor_node  40f NANOSLEEP                                  
+     pid tid name                         prio STATE          Blocked                     
+ 1159196   1 x/bin/telemetry_genai_client  10r READY                                      
+ 1159196   2 x/bin/telemetry_genai_client  10f READY                                      
+ 1159196   3 x/bin/telemetry_genai_client  15f READY                                      
+ 1159196   4 x/bin/telemetry_genai_client  30f RUNNING                                    
+--- process list ---
+ 1126426   1 /qnx/bin/ipc_security_broker  40f RECEIVE        1                           
+ 1142811   1 /results/qnx/bin/sensor_node  90f NANOSLEEP                                  
+ 1142811   2 /results/qnx/bin/sensor_node  61f RECEIVE        1                           
+ 1142811   3 /results/qnx/bin/sensor_node  60f CONDVAR        (0x2ed7a10a50)              
+ 1142811   4 /results/qnx/bin/sensor_node  10f READY                                      
+ 1142811   5 /results/qnx/bin/sensor_node  10f READY                                      
+ 1142811   6 /results/qnx/bin/sensor_node  62f NANOSLEEP                                  
+ 1142811   7 /results/qnx/bin/sensor_node  10f READY                                      
+ 1142811   8 /results/qnx/bin/sensor_node  40f NANOSLEEP                                  
+ 1142811   9 /results/qnx/bin/sensor_node  10f READY                                      
+ 1142811  10 /results/qnx/bin/sensor_node  40f NANOSLEEP                                  
+ 1159196   1 x/bin/telemetry_genai_client  10r READY                                      
+ 1159196   2 x/bin/telemetry_genai_client  10f READY                                      
+ 1159196   3 x/bin/telemetry_genai_client  15f READY                                      
+ 1159196   4 x/bin/telemetry_genai_client  30f RUNNING                                    

@@ -1,0 +1,13 @@
+# Linux DESK TEST build (uses common/qnx_compat.c to emulate QNX message passing in ONE process).
+# This is NOT the QNX build - on QNX use `make` (common.mk / qnx recursive make).
+SRC = main.c common/qnx_compat.c common/broker_client.c common/ispray_hog.c \
+      proc1_sensor_actuator/sensor_node.c proc1_sensor_actuator/sensor_uplink.c proc1_sensor_actuator/hydraulic_sim.c \
+      proc1_sensor_actuator/actuator_stub.c proc1_sensor_actuator/main_member1_test.c \
+      proc1_sensor_actuator/actuator_ctrl.c proc1_sensor_actuator/watchdog.c proc1_sensor_actuator/node_link.c proc1_sensor_actuator/node_main.c \
+      proc2_ipc_security_broker/broker.c \
+      proc3_telemetry_genai/local_aggregator.c proc3_telemetry_genai/client_main.c proc3_telemetry_genai/harness.c
+INC = -Icommon -Iproc1_sensor_actuator -Iproc3_telemetry_genai
+ispray_desk: $(SRC) $(wildcard common/*.h proc*/*.h)
+	gcc -std=gnu11 -O2 -Wall -Wextra -Wno-unused-parameter -D_GNU_SOURCE $(INC) -o $@ $(SRC) -lm -lpthread -lrt
+clean:
+	rm -f ispray_desk *.csv *.jsonl

@@ -1,0 +1,4 @@
+[harness] deadlock test (opposite lock order): DEADLOCK detected (timed lock expired) after 1100 ms
+RESULT harness_deadlock fix=0 deadlocks=1 ms=1100
+[harness] deadlock test (global lock order): completed, no deadlock after 200 ms
+RESULT harness_deadlock fix=1 deadlocks=0 ms=200

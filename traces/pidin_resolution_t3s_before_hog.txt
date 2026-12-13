@@ -1,0 +1,33 @@
+=== pidin (resolution, t3s_before_hog) Fri Dec 11 11:09:21 UTC 2026 ===
+     pid tid name                         prio STATE          Blocked                     
+ 1433626   1 /qnx/bin/ipc_security_broker  40f RECEIVE        1                           
+     pid tid name                         prio STATE          Blocked                     
+ 1450011   1 /results/qnx/bin/sensor_node  90f NANOSLEEP                                  
+ 1450011   2 /results/qnx/bin/sensor_node  61f RECEIVE        1                           
+ 1450011   3 /results/qnx/bin/sensor_node  60f CONDVAR        (0x3a61bdaa50)              
+ 1450011   4 /results/qnx/bin/sensor_node  10f MUTEX          (0x3a61beafb8) 1450011-07 #0
+ 1450011   5 /results/qnx/bin/sensor_node  10f RECEIVE        3                           
+ 1450011   6 /results/qnx/bin/sensor_node  62f NANOSLEEP                                  
+ 1450011   7 /results/qnx/bin/sensor_node  10f NANOSLEEP                                  
+ 1450011   8 /results/qnx/bin/sensor_node  40f NANOSLEEP                                  
+ 1450011   9 /results/qnx/bin/sensor_node  10f RECEIVE        4                           
+ 1450011  10 /results/qnx/bin/sensor_node  40f NANOSLEEP                                  
+     pid tid name                         prio STATE          Blocked                     
+ 1466396   1 x/bin/telemetry_genai_client  10r NANOSLEEP                                  
+ 1466396   2 x/bin/telemetry_genai_client  10f RECEIVE        1                           
+ 1466396   3 x/bin/telemetry_genai_client  15f NANOSLEEP                                  
+--- process list ---
+ 1433626   1 /qnx/bin/ipc_security_broker  40f RECEIVE        1                           
+ 1450011   1 /results/qnx/bin/sensor_node  90f NANOSLEEP                                  
+ 1450011   2 /results/qnx/bin/sensor_node  61f RECEIVE        1                           
+ 1450011   3 /results/qnx/bin/sensor_node  60f CONDVAR        (0x3a61bdaa50)              
+ 1450011   4 /results/qnx/bin/sensor_node  10f RECEIVE        2                           
+ 1450011   5 /results/qnx/bin/sensor_node  10f RECEIVE        3                           
+ 1450011   6 /results/qnx/bin/sensor_node  62f NANOSLEEP                                  
+ 1450011   7 /results/qnx/bin/sensor_node  10f NANOSLEEP                                  
+ 1450011   8 /results/qnx/bin/sensor_node  40f NANOSLEEP                                  
+ 1450011   9 /results/qnx/bin/sensor_node  10f RECEIVE        4                           
+ 1450011  10 /results/qnx/bin/sensor_node  40f NANOSLEEP                                  
+ 1466396   1 x/bin/telemetry_genai_client  10r NANOSLEEP                                  
+ 1466396   2 x/bin/telemetry_genai_client  10f RECEIVE        1                           
+ 1466396   3 x/bin/telemetry_genai_client  15f NANOSLEEP                                  

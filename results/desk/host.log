@@ -1,0 +1,18 @@
+dashboard listening on UDP 5005 (Ctrl-C to stop)
+t=   1.0s PM2.5=  18.4 ema=  17.6 PM10=  26.3  p=  2.3 bar tank=87.2% I= 0.3A estop=0 failsafe=0  broker ok/rej=54/0
+   -> advisory sent: PM2.5 EMA 50.5 > 35
+   -> advisory sent: PM2.5 EMA 90.6 > 35
+t=  14.0s PM2.5=  20.0 ema=  21.0 PM10=  29.1  p=  3.1 bar tank=33.1% I= 0.4A estop=0 failsafe=0  broker ok/rej=683/0
+   -> advisory sent: PM2.5 EMA 45.2 > 35
+t=  26.5s PM2.5=   6.3 ema=   8.6 PM10=  10.6  p=  9.2 bar tank=48.0% I= 0.3A estop=0 failsafe=0  broker ok/rej=1285/10
+   -> advisory sent: PM2.5 EMA 50.1 > 35
+   -> advisory sent: PM2.5 EMA 89.4 > 35
+t=  10.0s PM2.5=  75.2 ema=  81.5 PM10= 102.9  p= 51.8 bar tank=95.0% I= 0.3A estop=1 failsafe=0  broker ok/rej=398/0
+t=  22.5s PM2.5=   8.2 ema=  11.1 PM10=   8.5  p=  1.3 bar tank=51.5% I= 0.3A estop=0 failsafe=0  broker ok/rej=921/0
+   -> advisory sent: PM2.5 EMA 65.5 > 35
+t=   3.0s PM2.5=  52.1 ema=  50.1 PM10=  75.6  p= 66.0 bar tank=92.9% I= 8.6A estop=0 failsafe=0  broker ok/rej=150/0
+   -> advisory sent: PM2.5 EMA 50.1 > 35
+   -> advisory sent: PM2.5 EMA 90.1 > 35
+t=  16.0s PM2.5=  16.9 ema=  18.1 PM10=  20.9  p=  0.0 bar tank=13.1% I= 0.5A estop=1 failsafe=0  broker ok/rej=773/0
+   -> advisory sent: PM2.5 EMA 45.2 > 35
+t=  28.5s PM2.5=   6.5 ema=   6.5 PM10=   7.7  p= 68.0 bar tank=53.3% I= 8.6A estop=0 failsafe=0  broker ok/rej=1378/10
