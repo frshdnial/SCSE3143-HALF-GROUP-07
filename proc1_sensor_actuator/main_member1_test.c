@@ -1,5 +1,5 @@
 /* main_member1_test.c - standalone test driver for Member 1 (sensor_node).
- * Usage: sensor_test [-l 0|1] [-p 0|1] [-r window_us] [-t seconds] [-H] [-f fault] [-o csv]
+ * Role "sensor-test" of the SCSE3143-HALF-GROUP-07 binary.  Usage: SCSE3143-HALF-GROUP-07 sensor-test [-l 0|1] [-p 0|1] [-r window_us] [-t seconds] [-H] [-f fault] [-o csv]
  *   -l 1  protect shared state with a mutex (default 1)
  *   -p 1  PTHREAD_PRIO_INHERIT on that mutex (default 1)
  *   -r N  force an N-microsecond preemption window inside sensor_read_latest() (race test)
@@ -43,7 +43,7 @@ static pthread_t spawn(void *(*fn)(void *), int prio) {
     return t;
 }
 
-int main(int argc, char **argv) {
+int member1_test_main(int argc, char **argv) {
     sensor_cfg_t c; memset(&c, 0, sizeof c);
     c.use_lock = 1; c.use_pi = 1; c.seed = 12345;
     int secs = 10, use_hog = 0; fault_t ft = FAULT_NONE; const char *csv = "sensor_timing.csv";

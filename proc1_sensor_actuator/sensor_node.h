@@ -12,7 +12,8 @@
 #define SF_RANGE   0x08   /* out-of-range value rejected */
 #define SF_ANOMALY 0x10   /* PM threshold exceeded (debounced) */
 
-typedef enum { FAULT_NONE = 0, FAULT_DROPOUT, FAULT_STUCK, FAULT_SPIKE, FAULT_NOISE } fault_t;
+typedef enum { FAULT_NONE = 0, FAULT_DROPOUT, FAULT_STUCK, FAULT_SPIKE, FAULT_NOISE,
+               FAULT_PLUME   /* +PM plume (below the spike limit): re-triggers anomalies on demand */ } fault_t;
 
 typedef struct {
     uint32_t seq_hdr;                 /* written first ... */
@@ -39,15 +40,18 @@ typedef struct {
     double late_max_us;                   /* worst wake-up lateness vs ideal schedule */
     double lockwait_max_us;               /* worst time the sensor thread waited for the mutex */
     uint64_t last_anomaly_ns;             /* when the last anomaly pulse was sent */
+    uint64_t last_anomaly_origin_ns;      /* wake-up time of the sample that raised it (end-to-end deadline origin) */
 } sensor_stats_t;
 
 int  sensor_init(const sensor_cfg_t *cfg);          /* 0 on success */
 int  sensor_set_anomaly_target(int coid);           /* connection to Member 2's channel */
 int  sensor_start(void);
 void sensor_stop(void);
-int  sensor_read_latest(sensor_sample_t *out);      /* returns 1 if the copy was torn */
+int  sensor_read_latest(sensor_sample_t *out);      /* returns 1 if the copy was torn (applies cfg.race_window_us test hook) */
+int  sensor_read_latest_win(sensor_sample_t *out, int window_us); /* same, explicit hook window (0 = fast path for RT threads) */
 int  sensor_read_history(sensor_sample_t *out, int max); /* newest last; returns count */
 void sensor_inject_fault(fault_t f, int n_samples);
+void sensor_inject_stall(int ms);                   /* simulate a hung sensor thread (watchdog test) */
 void sensor_get_stats(sensor_stats_t *out);
 void sensor_print_stats(FILE *f);
 int  sensor_dump_csv(const char *path);             /* per-sample timing for Table 5 */
@@ -55,4 +59,5 @@ int  sensor_dump_csv(const char *path);             /* per-sample timing for Tab
 /* optional: send telemetry to Member 3's broker (QNX only, see sensor_uplink.c) */
 int  sensor_uplink_start(void);
 void sensor_uplink_stop(void);
+void sensor_uplink_stats(long *sent, long *rejected);   /* messages accepted by / rejected by the broker */
 #endif

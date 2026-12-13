@@ -1,89 +1,249 @@
 {
-	"version": "2.0.0",
-	"tasks": [
-		{
-			"type": "shell",
-			"label": "QNX: build debug",
-			"command": "make DEBUG=-g OPTIMIZE_TYPE=NONE",
-			"options": {
-				"cwd": "${workspaceFolder}",
-				"env": {
-					"QNX_HOST": "${env:QNX_HOST}",
-					"QNX_TARGET": "${env:QNX_TARGET}",
-					"MAKEFLAGS": "${env:MAKEFLAGS}",
-					"Path": "${env:Path}"
-				}
-			},
-			"problemMatcher": [
-				"$gcc"
-			],
-			"group": {
-				"kind": "build",
-				"isDefault": true
-			}
-		},
-		{
-			"type": "shell",
-			"label": "QNX: install",
-			"command": "make INSTALL_ROOT_nto=${config:qnx.installRoot}/nto USE_INSTALL_ROOT=1 hinstall install",
-			"options": {
-				"cwd": "${workspaceFolder}",
-				"env": {
-					"QNX_HOST": "${env:QNX_HOST}",
-					"QNX_TARGET": "${env:QNX_TARGET}",
-					"MAKEFLAGS": "${env:MAKEFLAGS}",
-					"Path": "${env:Path}"
-				}
-			},
-			"problemMatcher": [
-				"$gcc"
-			],
-			"group": {
-				"kind": "build",
-				"isDefault": false
-			}
-		},
-		{
-			"type": "shell",
-			"label": "QNX: clean",
-			"command": "make clean",
-			"options": {
-				"cwd": "${workspaceFolder}",
-				"env": {
-					"QNX_HOST": "${env:QNX_HOST}",
-					"QNX_TARGET": "${env:QNX_TARGET}",
-					"MAKEFLAGS": "${env:MAKEFLAGS}",
-					"Path": "${env:Path}"
-				}
-			},
-			"problemMatcher": [
-				"$gcc"
-			],
-			"group": {
-				"kind": "build",
-				"isDefault": false
-			}
-		},
-		{
-			"type": "shell",
-			"label": "QNX: build",
-			"command": "make",
-			"options": {
-				"cwd": "${workspaceFolder}",
-				"env": {
-					"QNX_HOST": "${env:QNX_HOST}",
-					"QNX_TARGET": "${env:QNX_TARGET}",
-					"MAKEFLAGS": "${env:MAKEFLAGS}",
-					"Path": "${env:Path}"
-				}
-			},
-			"problemMatcher": [
-				"$gcc"
-			],
-			"group": {
-				"kind": "build",
-				"isDefault": false
-			}
-		}
-	]
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "shell",
+      "label": "QNX: build debug",
+      "command": "make DEBUG=-g OPTIMIZE_TYPE=NONE",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "QNX_HOST": "${env:QNX_HOST}",
+          "QNX_TARGET": "${env:QNX_TARGET}",
+          "MAKEFLAGS": "${env:MAKEFLAGS}",
+          "Path": "${env:Path}"
+        }
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "type": "shell",
+      "label": "QNX: install",
+      "command": "make INSTALL_ROOT_nto=${config:qnx.installRoot}/nto USE_INSTALL_ROOT=1 hinstall install",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "QNX_HOST": "${env:QNX_HOST}",
+          "QNX_TARGET": "${env:QNX_TARGET}",
+          "MAKEFLAGS": "${env:MAKEFLAGS}",
+          "Path": "${env:Path}"
+        }
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      }
+    },
+    {
+      "type": "shell",
+      "label": "QNX: clean",
+      "command": "make clean",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "QNX_HOST": "${env:QNX_HOST}",
+          "QNX_TARGET": "${env:QNX_TARGET}",
+          "MAKEFLAGS": "${env:MAKEFLAGS}",
+          "Path": "${env:Path}"
+        }
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      }
+    },
+    {
+      "type": "shell",
+      "label": "QNX: build",
+      "command": "make",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "QNX_HOST": "${env:QNX_HOST}",
+          "QNX_TARGET": "${env:QNX_TARGET}",
+          "MAKEFLAGS": "${env:MAKEFLAGS}",
+          "Path": "${env:Path}"
+        }
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      }
+    },
+    {
+      "type": "shell",
+      "label": "QNX: create named process binaries (x86_64)",
+      "command": "python -c \"import shutil; [shutil.copy2('nto/x86_64/o/SCSE3143-HALF-GROUP-07', f'nto/x86_64/o/{n}') for n in ('sensor_node','ipc_security_broker','telemetry_genai_client')]\"",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "type": "shell",
+      "label": "Host: start dashboard_genai.py",
+      "command": "python host/dashboard_genai.py",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "type": "shell",
+      "label": "iSpray: 2a mkdir on VM",
+      "command": "ssh -p ${config:ispray.sshPort} ${config:ispray.target} mkdir -p ${config:ispray.remoteDir}/scripts",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": false
+      }
+    },
+    {
+      "type": "shell",
+      "label": "iSpray: 2b upload binary",
+      "command": "scp -P ${config:ispray.sshPort} ${config:ispray.binary} ${config:ispray.target}:${config:ispray.remoteDir}/SCSE3143-HALF-GROUP-07",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": false
+      }
+    },
+    {
+      "type": "shell",
+      "label": "iSpray: 2c upload script",
+      "command": "scp -P ${config:ispray.sshPort} scripts/qnx_trace_modes.sh ${config:ispray.target}:${config:ispray.remoteDir}/scripts/qnx_trace_modes.sh",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": false
+      }
+    },
+    {
+      "label": "iSpray: 2 DEPLOY to VM",
+      "dependsOn": [
+        "iSpray: 2a mkdir on VM",
+        "iSpray: 2b upload binary",
+        "iSpray: 2c upload script",
+        "iSpray: 2d chmod on VM"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    },
+    {
+      "type": "shell",
+      "label": "iSpray: 3 RUN 3 modes + record .kev (on VM)",
+      "command": "ssh -t -p ${config:ispray.sshPort} ${config:ispray.target} ${config:ispray.remoteDir}/scripts/qnx_trace_modes.sh -t ${config:ispray.secs}",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": false
+      }
+    },
+    {
+      "type": "shell",
+      "label": "iSpray: 3x RUN one mode (pick)",
+      "command": "ssh -t -p ${config:ispray.sshPort} ${config:ispray.target} ${config:ispray.remoteDir}/scripts/qnx_trace_modes.sh -t ${config:ispray.secs} ${input:ispMode}",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": false
+      }
+    },
+    {
+      "type": "shell",
+      "label": "iSpray: 3c RUN combined single .kev (on VM)",
+      "command": "ssh -t -p ${config:ispray.sshPort} ${config:ispray.target} ${config:ispray.remoteDir}/scripts/qnx_trace_modes.sh -t ${config:ispray.secs} --combined",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": false
+      }
+    },
+    {
+      "type": "shell",
+      "label": "iSpray: 4 FETCH traces from VM",
+      "command": "scp -P ${config:ispray.sshPort} \"${config:ispray.target}:${config:ispray.remoteDir}/results/qnx/export/*\" traces/",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": false
+      }
+    },
+    {
+      "label": "iSpray: ALL (build, deploy, run, fetch)",
+      "dependsOn": [
+        "QNX: build",
+        "iSpray: 2 DEPLOY to VM",
+        "iSpray: 3 RUN 3 modes + record .kev (on VM)",
+        "iSpray: 4 FETCH traces from VM"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    },
+    {
+      "type": "shell",
+      "label": "iSpray: 2d chmod on VM",
+      "command": "ssh -p ${config:ispray.sshPort} ${config:ispray.target} chmod +x ${config:ispray.remoteDir}/SCSE3143-HALF-GROUP-07 ${config:ispray.remoteDir}/scripts/qnx_trace_modes.sh",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "ispMode",
+      "type": "pickString",
+      "description": "Which concurrency mode to run and trace?",
+      "options": [
+        "baseline-race",
+        "baseline-inversion",
+        "resolution"
+      ],
+      "default": "baseline-inversion"
+    }
+  ]
 }

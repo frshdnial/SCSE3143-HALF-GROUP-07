@@ -7,6 +7,7 @@
  * QNX pulse.  1 simulated minute (iSpray's sampling period) = 100 ms here.
  */
 #include "sensor_node.h"
+#include "ispray_util.h"
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
@@ -40,6 +41,7 @@ static int ready;
 
 static volatile fault_t cur_fault;
 static volatile int fault_left;
+static volatile int stall_ms;
 
 static sensor_stats_t st;
 static float  log_exec[LOG_MAX], log_late[LOG_MAX];
@@ -131,11 +133,13 @@ static void publish(uint32_t seq, uint64_t t, const raw_t *r, uint8_t flags) {
     sensor_sample_t s = { seq, t, r->pm25, r->pm10, r->at, r->rh, r->ap, r->ws, r->wd, flags, seq };
     ring[ring_head] = s; ring_head = (ring_head + 1) % RB_SIZE; if (ring_count < RB_SIZE) ring_count++;
     if (cfg.use_lock) pthread_mutex_unlock(&mtx);
+    if (w > 2000.0) TRACE_MARKF(4, "sensor_node blocked on mutex %.0f ms", w / 1000.0);   /* priority-inversion signature */
 }
 
 /* ---------- 4. the periodic thread ---------- */
 static void *sensor_thread(void *arg) {
     (void)arg;
+    ispray_set_name("sensor_node");
     struct sched_param sp = { .sched_priority = cfg.prio };
     if (pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp) != 0)
         fprintf(stderr, "sensor_node: warning: SCHED_FIFO %d not granted (run as root)\n", cfg.prio);
@@ -169,6 +173,7 @@ static void *sensor_thread(void *arg) {
         if (p.code == PULSE_STOP || !running) break;
         if (p.code != PULSE_TIMER) continue;
 
+        { int sm = stall_ms; if (sm > 0) { stall_ms = 0; usleep((useconds_t)sm * 1000); } }   /* TEST HOOK: hung thread */
         uint64_t tw = now_ns();                   /* wake-up time */
         double late_us = ((double)tw - (double)(t0 + (uint64_t)(k + 1) * (uint64_t)per_ns)) / 1000.0;
         if (late_us < 0) late_us = 0;
@@ -185,6 +190,7 @@ static void *sensor_thread(void *arg) {
             case FAULT_DROPOUT: dropout = 1; break;
             case FAULT_STUCK:   if (have_prev) { r.pm25 = prev25; r.pm10 = prev10; } break;
             case FAULT_SPIKE:   r.pm25 += 300.0f; break;
+            case FAULT_PLUME:   r.pm25 += 34.0f; r.pm10 += 48.0f; break;
             default: break;
             }
             if (--fault_left == 0) cur_fault = FAULT_NONE;
@@ -214,6 +220,7 @@ static void *sensor_thread(void *arg) {
         publish(seq, tw, &r, fl);
 
         if (raise && act_coid >= 0) {             /* anomaly "interrupt" to the actuator thread */
+            st.last_anomaly_origin_ns = t0 + (uint64_t)(k + 1) * (uint64_t)per_ns;   /* ideal sample instant: lateness counts against the deadline */
             st.last_anomaly_ns = now_ns();
             if (MsgSendPulse(act_coid, PRIO_ACTUATOR, PULSE_ANOMALY, (int)seq) == 0) st.anomalies_sent++;
         }
@@ -237,7 +244,7 @@ static void *sensor_thread(void *arg) {
 
 /* ---------- public API ---------- */
 int sensor_init(const sensor_cfg_t *c) {
-    memset(&st, 0, sizeof st); log_n = 0; ring_head = ring_count = 0; ready = 0; cur_fault = FAULT_NONE; fault_left = 0;
+    memset(&st, 0, sizeof st); log_n = 0; ring_head = ring_count = 0; ready = 0; cur_fault = FAULT_NONE; fault_left = 0; stall_ms = 0;
     cfg = *c;
     if (cfg.period_ms <= 0) cfg.period_ms = SENSOR_PERIOD_MS;
     if (cfg.prio <= 0) cfg.prio = PRIO_SENSOR;
@@ -260,17 +267,18 @@ void sensor_stop(void) {
     pthread_join(th, NULL);
 }
 
-int sensor_read_latest(sensor_sample_t *o) {
+int sensor_read_latest(sensor_sample_t *o) { return sensor_read_latest_win(o, cfg.race_window_us); }
+int sensor_read_latest_win(sensor_sample_t *o, int window_us) {
     if (cfg.use_lock) pthread_mutex_lock(&mtx);
     o->seq_hdr = g_latest.seq_hdr;                         /* copy header ... */
-    if (cfg.race_window_us > 0) usleep(cfg.race_window_us);   /* TEST HOOK: forced preemption window */
+    if (window_us > 0) usleep(window_us);                  /* TEST HOOK: forced preemption window */
     o->t_ns = g_latest.t_ns; o->pm25 = g_latest.pm25; o->pm10 = g_latest.pm10; o->at = g_latest.at;
     o->rh = g_latest.rh; o->ap = g_latest.ap; o->ws = g_latest.ws; o->wd = g_latest.wd; o->flags = g_latest.flags;
     o->seq_ftr = g_latest.seq_ftr;                         /* ... footer last */
     if (cfg.use_lock) pthread_mutex_unlock(&mtx);
     int torn = (o->seq_hdr != o->seq_ftr);
     __sync_fetch_and_add(&st.reads, 1);
-    if (torn) __sync_fetch_and_add(&st.torn_reads, 1);
+    if (torn) { __sync_fetch_and_add(&st.torn_reads, 1); TRACE_MARK(5, "TORN READ header!=footer"); }   /* race-condition signature */
     return torn;
 }
 
@@ -283,6 +291,7 @@ int sensor_read_history(sensor_sample_t *out, int max) {
 }
 
 void sensor_inject_fault(fault_t f, int n) { cur_fault = f; fault_left = n; }
+void sensor_inject_stall(int ms) { stall_ms = ms; }
 void sensor_get_stats(sensor_stats_t *o) { *o = st; }
 
 void sensor_print_stats(FILE *f) {
