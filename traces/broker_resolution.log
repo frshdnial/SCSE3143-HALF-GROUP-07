@@ -1,0 +1,57 @@
+[broker] up as 'ispray_broker' (chid 1)  security=ENFORCED  tester control=allowed
+[broker] REJECT REPLAY        scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT REPLAY        scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT REPLAY        scoid=65539 role=3  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65539 role=3  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT REPLAY        scoid=65539 role=3  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] REJECT ROLE_MISMATCH scoid=65538 role=2  (authentication/integrity check failed)
+[broker] t=5s accepted=22 rejected=40 events=0 proc_max=495 us
+[broker] t=10s accepted=51 rejected=88 events=0 proc_max=495 us
+[broker] t=15s accepted=79 rejected=141 events=0 proc_max=495 us
+[broker] t=20s accepted=108 rejected=191 events=0 proc_max=495 us
+[broker] t=25s accepted=137 rejected=240 events=0 proc_max=495 us
+[broker] t=30s accepted=165 rejected=305 events=0 proc_max=495 us
+[broker] client scoid=65539 disconnected: state and subscriptions released
+[broker] t=35s accepted=190 rejected=353 events=0 proc_max=1338 us
+[broker] client scoid=65538 disconnected: state and subscriptions released
+
+================ ipc_security_broker summary (security ENFORCED) ================
+messages=565 accepted=198 rejected=367  events delivered=0 (failed 1)  client disconnects=2
+rejected by reason: crc=1 token=1 replay=25 role=338 rbac=0 range=0 policy=0 length=1 type=1 arg=0
+per-role accepted: sensor=0 actuator=168 dashboard=30 planner=0 tester=0
+processing time per message: mean=24.6 us max=1338.4 us
+RESULT broker security=1 accepted=198 rejected=367 crc=1 token=1 replay=25 rbac=338 range=0 proc_max_us=1338
